@@ -49,21 +49,29 @@
 ### 源码目录
 
 ```shell
-├── README.md              #整体介绍
-├── doc                    #文档目录，包括设计文档，API接口文档等
-│   ├── cjcov              #覆盖率信息
-│   ├── design.md          #整体设计文档
-│   └── feature_api.md     #API接口文档
-├── src                    #源码目录
-│   └── Template.cj        #描述关键代码文件的功能
-└── test                   #测试代码目录
+.
+├── README.md
+├── doc
+│   ├── assets
+│   ├── cjcov
+│   ├── design.md
+│   ├── proposal.md
+│   └── xxx_lib.md
+├── src
+│   └── Template.cj
+└── test
     ├── HLT
-    └── LLT
+    ├── LLT
+    └── UT
 ```
+
+- `doc`  文档目录，用于存放设计、API接口等文档
+- `src`  源码目录
+- `test` 测试目录
 
 ### 接口说明
 
-主要类和函数接口说明详见 [API](./doc/api.md)
+主要类和函数接口说明，详见 [API](./doc/api.md)
 
 
 ## 使用说明
@@ -97,7 +105,7 @@ main() {
 xxx
 ```
 
-#### xxx 功能示例
+#### xxxx 功能示例
 
 功能示例描述:
 
@@ -116,11 +124,8 @@ main() {
 xxx
 ```
 
-## 约束与限制
-描述环境限制，版本限制，依赖版本等
-
 ## 开源协议
-xxx License
+xx License
 
 ## 参与贡献
 
