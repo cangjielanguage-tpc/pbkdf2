@@ -12,62 +12,50 @@
 
 ## 介绍
 
-介绍库或者框架符合的标准，应用领域，解决什么问题。有哪些主要的特点，与同类库相比有哪些优点。
+简要的介绍库，包括主要完成什么功能，解决什么问题，符合什么标准，应用到哪些领域，有哪些主要的特点等。
 
 ### 特性
 
-- 🚀 特性1
+- 特性1
 
-- 🚀 特性2
+- 特性2
 
-- 💪 特性3
-
-- 🛠️ 特性4
-
-- 🌍 特性5
-
-- 💡  特性6
+- 特性3
 
 ### 路线
 
-<p align="center">
-<img src="./doc/assets/milestone.png" width="100%" >
-</p>
-路线图roadmap在 doc/framework-roadmap-logo.pptx 中有源文件。
-
+介绍开发和维护等关键里程碑
 
 ## 软件架构
 
-### 架构图
-
-<p align="center">
-<img src="./doc/assets/framework.png" width="60%" >
-</p>
-
-架构图文字说明，包括模块说明、架构层次等详细说明。
+架构图文说明，包括模块说明、架构层次等详细说明。
 
 ### 源码目录
 
 ```shell
-├── README.md              #整体介绍
-├── doc                    #文档目录，包括设计文档，API接口文档等
-│   ├── cjcov              #覆盖率信息
-│   ├── design.md          #整体设计文档
-│   └── feature_api.md     #API接口文档
-├── src                    #源码目录
-│   └── Template.cj        #描述关键代码文件的功能
-└── test                   #测试代码目录
+.
+├── README.md
+├── doc
+│   ├── design.md
+│   └── xxx_lib.md
+├── src
+│   └── Template.cj #简单介绍代码文件
+└── test
     ├── HLT
-    └── LLT
+    ├── LLT
+    └── UT
 ```
+
+- `doc`  文档目录，用于存放设计、API接口等文档
+- `src`  源码目录
+- `test` 测试目录
 
 ### 接口说明
 
-主要类和函数接口说明详见 [API](./doc/api.md)
+主要类和函数接口说明，详见 [API](./doc/api.md)
 
 
 ## 使用说明
-
 ### 编译构建
 
 描述具体的编译过程：
@@ -97,7 +85,7 @@ main() {
 xxx
 ```
 
-#### xxx 功能示例
+#### xxxx 功能示例
 
 功能示例描述:
 
@@ -116,11 +104,8 @@ main() {
 xxx
 ```
 
-## 约束与限制
-描述环境限制，版本限制，依赖版本等
-
 ## 开源协议
-xxx License
+xx License
 
 ## 参与贡献
 

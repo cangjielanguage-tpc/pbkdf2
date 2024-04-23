@@ -1,13 +1,13 @@
 # 库 / 模块 / 类设计介绍
 
-## 🚀 描述
+## 描述
     设计文档的描述。
 
-## 🚀 class A design API
+## class A design API
 
-### 💡 类描述
+### 类描述
     设计类描述
-### 💡 类API
+### 类API
 ```cangjie
 
 // enum API
@@ -39,20 +39,20 @@ public func def () : Bool
 
 ```
 
-## 🚀 架构图
+## 架构图
 
-### 💡 依赖关系
+### 依赖关系
 
 <img alt="" src="./assets/example.png" style="display: inline-block;" width=60%/>
 
-### 💡 架构图设计描述
+### 架构图设计描述
 ```cangjie
 // 架构图设计原理
 // It can be pictures, text, or UML....
 ```
 
 
-## 🚀 展示示例
+## 展示示例
 
 ```cangjie
 // demo No.1
