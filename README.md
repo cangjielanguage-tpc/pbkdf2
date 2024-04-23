@@ -37,7 +37,7 @@
 ├── README.md
 ├── doc
 │   ├── design.md
-│   └── xxx_lib.md
+│   └── feature_api.md
 ├── src
 │   └── Template.cj #简单介绍代码文件
 └── test
@@ -52,7 +52,7 @@
 
 ### 接口说明
 
-主要类和函数接口说明，详见 [API](./doc/api.md)
+主要类和函数接口说明，详见 [API](./doc/feature_api.md)
 
 
 ## 使用说明
