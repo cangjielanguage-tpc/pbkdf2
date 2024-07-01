@@ -43,10 +43,8 @@
 └── test                  #测试代码目录
 |   ├── HLT
 |   └── LLT
-│── build_aarch64.sh
 │── build_linux.sh
 │── build_win.sh
-│── build_windows.bat
 │── cjpm.toml
 │── LICENSE
 ```
@@ -103,10 +101,10 @@
 
 2. windows x64 编译
 
-   将上面生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下，修改`build_windows.bat`中msys2的路径，之后执行
+   将上面生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下，之后执行
 
    ```
-   build_windows.bat
+   build_win.sh
    ```
 
 编译后得到的一系列文件放在 target/release/pbkdf2 下，根据需要取用，也可以直接将编译后得到的一系列so(dll)文件拷贝到本地cangjie的LD_LIBRARY_PATH下。以下给出一个编译示例：

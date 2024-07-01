@@ -11,24 +11,6 @@ let expect_sha1: String = "dae58d39fe3765424e969fccdaa954f5"
 let expect_md5: String = "17a629dab027d38ed26adef01ba191ca"
 let expect_sm3: String = "3ff118e71c75a1d2d8265e890e8abf7a"
 
-// main () {
-//     var key = PBKDF2.key({ => SHA512()}, "password".toArray(), "123456".toArray(), 1000, 16)
-//     println(toHexString(key))
-//     key = PBKDF2.key({ => SHA384()}, "password".toArray(), "123456".toArray(), 1000, 16)
-//     println(toHexString(key))
-//     key = PBKDF2.key({ => SHA256()}, "password".toArray(), "123456".toArray(), 1000, 16)
-//     println(toHexString(key))
-//     key = PBKDF2.key({ => SHA224()}, "password".toArray(), "123456".toArray(), 1000, 16)
-//     println(toHexString(key))
-//     key = PBKDF2.key({ => SHA1()}, "password".toArray(), "123456".toArray(), 1000, 16)
-//     println(toHexString(key))
-//     key = PBKDF2.key({ => MD5()}, "password".toArray(), "123456".toArray(), 1000, 16)
-//     println(toHexString(key))
-//     key = PBKDF2.key({ => SM3()}, "password".toArray(), "123456".toArray(), 1000, 16)
-//     println(toHexString(key))
-//     return 0
-// }
-
 @Test
 class PBKDF2Test {
     @TestCase
