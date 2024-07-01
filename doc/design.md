@@ -1,74 +1,14 @@
-# 库 / 模块 / 类设计介绍
+# pbkdf2三方库设计说明
 
 ## 描述
-    设计文档的描述。
+PBKDF2（Password-Based Key Derivation Function 2）常用来生成加密的密码。通过一个伪随机函数和盐值，以及一段明文作为输入，并多次重复进行运算得到最终的密钥。本包提供通过PBKDF2生成密钥的功能。
 
-## class A design API
+## PBKDF2 类 API
 
-### 类描述
-    设计类描述
-### 类API
+### PBKDF2 类 API 描述
 ```cangjie
-
-// enum API
-public enum B {
-    | case1
-    | case2
+public class PBKDF2 {
+    // 生成密钥
+    public static func Key(digest: () -> Digest, password: Array<Byte>, salt: Array<Byte>, iter: UInt64, keyLen: UInt64): Array<Byte>
 }
-
-// struct API
-public struct S {
-    public func aa(): Unit
-    public func xx(): Unit
-    public func cc(): Unit
-}
-
-// class API
-public class AA {
-    public func aa(): Unit 
-    public func bb(): String 
-    public func cc(arg: Int64): Unit 
-    public func dd(arg: Bool): Unit 
-    public static func ee(): Unit 
-    public static func ff(arg: String): Unit 
-}
-
-// function API
-public func abc () : Unit
-public func def () : Bool
-
-```
-
-## 架构图
-
-### 依赖关系
-
-<img alt="" src="./assets/example.png" style="display: inline-block;" width=60%/>
-
-### 架构图设计描述
-```cangjie
-// 架构图设计原理
-// It can be pictures, text, or UML....
-```
-
-
-## 展示示例
-
-```cangjie
-// demo No.1
-from std import xxx.*
-
-main () {
-    ...
-}
-```
-
-```cangjie
-// demo No.2
-from std import xxx.*
-
-main () {
-    ...
-}
-
 ```

@@ -19,7 +19,7 @@ public class PBKDF2 {
             releaseArrayRawData(saltPtr)
             releaseArrayRawData(out)
             if (res != 1) {
-                throw CryptoException("PBKDF2 encode error")
+                throw CryptoException("PBKDF2 encode error.")
             }
             return writeBuff
         }
@@ -36,7 +36,7 @@ func getDigest(hash: Digest) {
             case _: SHA384 => EVP_sha384()
             case _: SHA512 => EVP_sha512()
             case _: SM3 => EVP_sm3()
-            case _ => throw CryptoException("Digest type error")
+            case _ => throw CryptoException("Digest type error.")
         }
         return md
     }
