@@ -117,7 +117,7 @@ from crypto import digest.*
 main () {
     var key = PBKDF2.key({ => SHA512()}, "password".toArray(), "123456".toArray(), 1000, 16)
     println(toHexString(key))
-    var key = PBKDF2.key({ => SHA256()}, "password".toArray(), "123456".toArray(), 1000, 16)
+    key = PBKDF2.key({ => SHA256()}, "password".toArray(), "123456".toArray(), 1000, 16)
     println(toHexString(key))
 }
 ```
