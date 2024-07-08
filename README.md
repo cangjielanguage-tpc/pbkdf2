@@ -90,7 +90,7 @@
    将上面生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下，之后执行
 
    ```
-   build_win.sh
+   ./build_win.sh
    ```
 
 编译后得到的一系列文件放在 target/release/pbkdf2 下，根据需要取用，也可以直接将编译后得到的一系列so(dll)文件拷贝到本地cangjie的LD_LIBRARY_PATH下。以下给出一个编译示例：
