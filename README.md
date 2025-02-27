@@ -96,7 +96,7 @@
 编译后得到的一系列文件放在 target/release/pbkdf2 下，根据需要取用，也可以直接将编译后得到的一系列so(dll)文件拷贝到本地cangjie的LD_LIBRARY_PATH下。以下给出一个编译示例：
 
 ```shell
-cjc --import-path /[path]/pbkdf2/target/release -L /[path]/pbkdf2/target/release/pbkdf2 -lcrypto -lpbkdf2_pbkdf2 /.../xxx.cj -O2 -o /[path]/pbkdf2/target/release/pbkdf2/xxx
+cjc --import-path /[path]/pbkdf2/target/release -L /[path]/pbkdf2/target/release/pbkdf2 -lcrypto -lpbkdf2 /.../xxx.cj -O2 -o /[path]/pbkdf2/target/release/pbkdf2/xxx
 ```
 
 其中的path是下载本库的本地路径。之后到可执行文件所在的目录下运行可执行文件即可。
@@ -109,10 +109,10 @@ cjc --import-path /[path]/pbkdf2/target/release -L /[path]/pbkdf2/target/release
 示例代码如下：
 
 ```cangjie
-from pbkdf2 import pbkdf2.*
-from encoding import hex.*
-from crypto import keys.*
-from crypto import digest.*
+import pbkdf2.*
+import encoding.hex.*
+import crypto.keys.*
+import crypto.digest.*
 
 main () {
     var key = PBKDF2.key({ => SHA512()}, "password".toArray(), "123456".toArray(), 1000, 16)

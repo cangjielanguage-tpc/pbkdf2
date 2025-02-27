@@ -3,9 +3,9 @@
  */
 package pbkdf2
 
-from crypto import digest.*
-from std import crypto.digest.*
-from std import collection.*
+import crypto.digest.*
+import std.crypto.digest.*
+import std.collection.*
 
 public class PBKDF2 {
     public static func key(digest: () -> Digest, password: Array<Byte>, salt: Array<Byte>, iter: UInt64, keyLen: UInt64): Array<Byte> {

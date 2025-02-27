@@ -1,7 +1,7 @@
-from pbkdf2 import pbkdf2.*
-from encoding import hex.*
-from crypto import keys.*
-from crypto import digest.*
+import pbkdf2.*
+import encoding.hex.*
+import crypto.keys.*
+import crypto.digest.*
 
 let expect_sha512: String = "41daf57a257f11d162b77bdf358a3543"
 let expect_sha384: String = "8018f4c0b5210eae05751ee629e123b6"
