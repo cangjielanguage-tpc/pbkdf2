@@ -1,11 +1,9 @@
-/**
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
- */
 package pbkdf2
 
-from crypto import digest.*
-from std import crypto.digest.*
-from std import collection.*
+import std.crypto.digest.Digest
+import stdx.crypto.common.CryptoException
+import stdx.crypto.digest.*
+import std.collection.*
 
 public class PBKDF2 {
     public static func key(digest: () -> Digest, password: Array<Byte>, salt: Array<Byte>, iter: UInt64, keyLen: UInt64): Array<Byte> {
@@ -14,7 +12,7 @@ public class PBKDF2 {
             let pwdLen = Int32(password.size)
             let saltPtr: CPointerHandle<UInt8> = acquireArrayRawData(salt)
             let saltLen = Int32(salt.size)
-            var writeBuff = Array<Byte>(Int64(keyLen), item: 0)
+            var writeBuff = Array<Byte>(Int64(keyLen), repeat: 0)
             var dig = digest()
             var out: CPointerHandle<Byte> = acquireArrayRawData(writeBuff)
             var res = PKCS5_PBKDF2_HMAC(pwdPtr.pointer, pwdLen, saltPtr.pointer, saltLen, Int32(iter), getDigest(dig), Int32(keyLen), out.pointer)

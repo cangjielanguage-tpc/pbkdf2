@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.30.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.2.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50%25-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -24,11 +24,11 @@
 ├── doc                   #文档目录，包括设计文档，API接口文档等
 │   ├── design.md         #设计文档
 │   └── feature_api.md    #特性接口文档
+├── lib                   #存放外部依赖库（libcrypto.so）
 ├── src                   #源码目录
-│   └── pbkdf2            #pbkdf2实现
+│   └── pbkdf2.cj         #pbkdf2实现
 └── test                  #测试代码目录
-|   ├── HLT
-|   └── LLT
+    └── LLT               #LLT测试用例
 │── build_linux.sh
 │── build_win.sh
 │── cjpm.toml
@@ -65,7 +65,7 @@
    
 2. Windows编译
 
-   用mysys2进入openssl根目录，执行下面语句
+   用MSYS2进入openssl根目录，执行下面语句
 
    ```bash
    sed -i '/sub sharedname /{n;s/,$/);/;}' Configurations/platform/mingw.pm && sed -i '/                                    "-",/,/""));/d' Configurations/platform/mingw.pm
@@ -87,16 +87,21 @@
 
 2. windows x64 编译
 
-   将上面生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下，之后执行
+   Windows 上 `lib` 文件夹下需要放置两份内容相同、文件名不同的 OpenSSL 动态库：
+
+   - `libcrypto.dll`：供 `cjpm build` 以 `-lcrypto` 链接本库使用；
+   - `libcrypto-3-x64.dll`：`stdx.crypto.*` 在 Windows 运行时会按该名称动态加载 OpenSSL，缺少时程序无法启动。
+
+   即将同一份库复制两份，一份保持原名，一份重命名为 `libcrypto.dll`，放入根目录的 `lib` 文件夹下，之后执行
 
    ```
    ./build_win.sh
    ```
 
-编译后得到的一系列文件放在 target/release/pbkdf2 下，根据需要取用，也可以直接将编译后得到的一系列so(dll)文件拷贝到本地cangjie的LD_LIBRARY_PATH下。以下给出一个编译示例：
+编译后得到的一系列文件放在 target/release/pbkdf2 下，根据需要取用。运行前需将 `target/release/pbkdf2` 和 stdx 目录（`${CANGJIE_STDX_PATH}/linux_x86_64_llvm/dynamic/stdx`）加入 `LD_LIBRARY_PATH`；Windows 下则需将 `target/release/pbkdf2` 和 stdx 目录（`${CANGJIE_STDX_PATH}/windows_x86_64_llvm/dynamic/stdx`）加入 `PATH`，或保证 `libpbkdf2.dll`、`libcrypto.dll`、`libcrypto-3-x64.dll` 等动态库与可执行文件位于同一目录。以下给出一个编译示例：
 
 ```shell
-cjc --import-path /[path]/pbkdf2/target/release -L /[path]/pbkdf2/target/release/pbkdf2 -lcrypto -lpbkdf2_pbkdf2 /.../xxx.cj -O2 -o /[path]/pbkdf2/target/release/pbkdf2/xxx
+cjc --import-path /[path]/pbkdf2/target/release --import-path ${CANGJIE_STDX_PATH}/linux_x86_64_llvm/dynamic -L /[path]/pbkdf2/target/release/pbkdf2 -L ${CANGJIE_STDX_PATH}/linux_x86_64_llvm/dynamic/stdx -lpbkdf2 -lcrypto -lstdx.crypto.digest -lstdx.crypto.common -lstdx.encoding.hex -lstdx.encoding.base64 /.../xxx.cj -O2 -o /[path]/pbkdf2/target/release/pbkdf2/xxx
 ```
 
 其中的path是下载本库的本地路径。之后到可执行文件所在的目录下运行可执行文件即可。
@@ -109,10 +114,9 @@ cjc --import-path /[path]/pbkdf2/target/release -L /[path]/pbkdf2/target/release
 示例代码如下：
 
 ```cangjie
-from pbkdf2 import pbkdf2.*
-from encoding import hex.*
-from crypto import keys.*
-from crypto import digest.*
+import pbkdf2.*
+import stdx.crypto.digest.*
+import stdx.encoding.hex.*
 
 main () {
     var key = PBKDF2.key({ => SHA512()}, "password".toArray(), "123456".toArray(), 1000, 16)
